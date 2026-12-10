@@ -60,6 +60,14 @@ class mycoupons extends coupons {
             $headers[] = get_string('th:action', 'block_coupon');
         }
         switch ($this->filter) {
+            case self::UNUSED:
+                $columns[] = 'handedoutto';
+                $headers[] = get_string('th:handedoutto', 'block_coupon');
+                if ($this->is_downloading()) {
+                    $columns[] = 'handedouttolastmodified';
+                    $headers[] = get_string('th:handedouttolastmodified', 'block_coupon');
+                }
+                break;
             case self::USED:
             case self::PERSONAL:
                 array_splice($columns, 0, 0, ['usedby', 'timeclaimed']);
@@ -78,5 +86,23 @@ class mycoupons extends coupons {
         }
         $this->define_columns($columns);
         $this->define_headers($headers);
+    }
+
+    /** Display the last recipient change in the viewer's timezone. */
+    public function col_handedouttolastmodified($row): string {
+        return $row->handedouttolastmodified === null ? '' : userdate($row->handedouttolastmodified);
+    }
+
+    /** Render the handout recipient, exporting just its text for downloads. */
+    public function col_handedoutto($row): string {
+        global $OUTPUT;
+        $value = (string)$row->handedoutto;
+        if ($this->is_downloading()) {
+            return $value;
+        }
+        if (!get_config('block_coupon', 'enablemycouponsforru')) {
+            return s($value);
+        }
+        return $OUTPUT->render(\block_coupon\output\handout_editor::create($row));
     }
 }

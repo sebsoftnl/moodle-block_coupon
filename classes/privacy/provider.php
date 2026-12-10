@@ -65,6 +65,8 @@ class provider implements
                 'userid' => 'privacy:metadata:block_coupon:userid',
                 'for_user_email' => 'privacy:metadata:block_coupon:for_user_email',
                 'for_user_name' => 'privacy:metadata:block_coupon:for_user_name',
+                'handedoutto' => 'privacy:metadata:block_coupon:handedoutto',
+                'handedouttolastmodified' => 'th:handedouttolastmodified',
                 'for_user_gender' => 'privacy:metadata:block_coupon:for_user_gender',
                 'email_body' => 'privacy:metadata:block_coupon:email_body',
                 'submission_code' => 'privacy:metadata:block_coupon:submission_code',
@@ -152,6 +154,9 @@ class provider implements
                     'userid' => $coupon->userid,
                     'for_user_email' => $coupon->for_user_email,
                     'for_user_name' => $coupon->for_user_name,
+                    'handedoutto' => $coupon->handedoutto,
+                    'handedouttolastmodified' => $coupon->handedouttolastmodified === null
+                        ? null : transform::datetime($coupon->handedouttolastmodified),
                     'for_user_gender' => $coupon->for_user_gender,
                     'email_body' => $coupon->email_body,
                     'submission_code' => $coupon->submission_code,

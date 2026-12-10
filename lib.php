@@ -96,7 +96,7 @@ function block_coupon_pluginfile($course, $birecordorcm, $context, $filearea, $a
 }
 
 /**
- * Handles editing the 'name' of the element in a list.
+ * Handles inline edits to template element names and coupon handout recipients.
  *
  * @param string $itemtype
  * @param int $itemid
@@ -105,6 +105,12 @@ function block_coupon_pluginfile($course, $birecordorcm, $context, $filearea, $a
  */
 function block_coupon_inplace_editable($itemtype, $itemid, $newvalue) {
     global $DB, $PAGE;
+
+    if ($itemtype === 'handedoutto') {
+        \core_external\external_api::validate_context(context_system::instance());
+        $coupon = \block_coupon\app\coupon\handout::save($itemid, $newvalue);
+        return \block_coupon\output\handout_editor::create($coupon);
+    }
 
     if ($itemtype === 'elementname') {
         $element = $DB->get_record('block_coupon_elements', ['id' => $itemid], '*', MUST_EXIST);

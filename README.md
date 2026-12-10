@@ -4,6 +4,7 @@
 
 See CHANGES.md for the detailed change history.
 
+- 2026-12-10 (4.4.4.8, build 2026121003): Request users can record who they handed an unused coupon to. See [Recording a coupon handout](#recording-a-coupon-handout).
 - 2026-11-25 (4.4.4.7, build 2026112500): Course and cohort coupon requests now use an optional Batch name. Administrators can edit it on acceptance, sort requests by name, and resend the original coupons from **Coupon requests → Failed deliveries**. Requesters can filter **My coupons** by the final Batch ID. The release also fixes coupon entry, manual recipient validation, and stale request-user deletion links.
 - 2026-11-16 (4.4.4.6): Fixed the request-user edit page, course search with an empty "Courses to show in courses dropdown" setting, accepting coupon requests, and the progress report for users who may only see their own coupons.
 - 2026-07-14: Reintroduced styling for the coupon block on the dashboard to restore the old layout. Added changelog to README.md.
@@ -13,6 +14,12 @@ See CHANGES.md for the detailed change history.
 - 2026-06-17: Moved the course dropdown filtering logic into the correct external course lookup class.
 - 2026-06-17: Fixed coupon batch filter labels so "Batch ID" and "My Batch ID" can be shown separately.
 - 2026-06-17: Simplified the used-by user profile link to use Moodle-relative URLs and the table row data directly.
+
+## Recording a coupon handout
+
+When **My coupons** is enabled, registered request users can open **My coupons → Unused coupons** and select the pencil in **Handed out to** to enter, change, or clear a recipient. Only the coupon owner can edit this note, and only until the coupon is claimed. Recording a handout does not redeem the coupon.
+
+Hover over the pencil to see when the note last changed, in your timezone. Clearing the note counts as a change; saving the same text does not. The owner's unused-coupon download includes the recipient and last-change time as separate columns. Both are also included in the owner's privacy export, but not in a different user's export when they redeem the coupon.
 
 
 ## SEBSOFT COUPON PLUGIN

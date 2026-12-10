@@ -1,3 +1,7 @@
+Version 4.4.4.8 (build 2026121003)
+** Under My coupons > Unused coupons, request users can record, change, or clear who they handed each coupon to.
+   Hover over the edit pencil to see when the recipient was last changed. The download includes this time as a column.
+
 Version 4.4.4.7 (build 2026112500)
 ** Course and cohort coupon request forms replace Client reference with an optional Batch name, such as a purchase
    order or invoice number. The name is saved with the request and is a sortable column in both the administrator's
